@@ -1,6 +1,233 @@
 /* Import Google Font */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
 
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 body {
   font-family: "Poppins", sans-serif;
+  background: #f5f7fa;
+  color: #333;
+}
+
+/* ✅ Center whole login page */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh; /* ✅ full screen height */
+  padding: 20px;
+}
+
+/* Card */
+.card {
+  background: #fff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+}
+
+/* ✅ Logo Centered */
+.logo img {
+  display: block;
+  margin: 0 auto 20px auto;
+  max-width: 100px;
+}
+
+/* Titles */
+h2 {
+  font-family: "Poppins", sans-serif;  
+  font-size: 24px;           
+  font-weight: 900;   /* Bold */
+  margin-bottom: 6px;
+  color: #0b1736;    
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  font-family: "Poppins", sans-serif; 
+  color: #555;
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 24px;
+}
+
+/* Google Button */
+.google-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-bottom: 18px;
+}
+
+.google-btn img {
+  width: 20px;
+  height: 20px;
+}
+
+.google-btn:hover {
+  background: #f1f1f1;
+}
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 16px 0 22px 0;
+  color: #aaa;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #ddd;
+}
+
+.divider span {
+  margin: 0 10px;
+}
+
+/* Input fields */
+.input-group {
+  text-align: left;
+  margin-bottom: 16px;
+}
+
+.input-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 400;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.input-group input::placeholder {
+  font-size: 14px;
+  font-weight: 400;
+  color: #888;
+}
+
+.input-group input:focus {
+  border-color: #1976d2;
+}
+
+/* Sign Button */
+.sign-btn {
+  font-family: "Poppins", sans-serif;
+  background: #0b1736;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  width: 100%;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 12px;
+  transition: background 0.2s;
+}
+
+.sign-btn:hover {
+  background: #0a1230;
+}
+
+/* Footer divider */
+.footer-divider {
+  height: 1px;
+  background: #eee;
+  margin: 22px 0 14px 0;
+}
+
+/* Footer links */
+.footer-links {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.footer-links a {
+  color: #1976d2;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .card {
+    padding: 28px;
+    border-radius: 12px;
+  }
+
+  .logo img {
+    max-width: 60px;
+  }
+
+  h2 {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+
+  .google-btn {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .input-group label {
+    font-size: 13px;
+  }
+
+  .input-group input {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .sign-btn {
+    font-size: 14px;
+    padding: 12px;
+  }
+
+  .footer-links {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
 }

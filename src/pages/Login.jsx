@@ -1,78 +1,41 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import "../style/login.css";
 
-function Login() {
+export default function Login() {
   const navigate = useNavigate();
 
   const handleLogin = (e) => {
     e.preventDefault();
-    // TODO: validate credentials here
-    navigate("/dashboard"); // ⬅️ navigate to Dashboard.js
+    localStorage.setItem("authToken", "dummy-token"); // fake login
+    navigate("/dashboard");
   };
 
   return (
-    <div className="d-flex justify-content-center align-items-center vh-100 bg-light">
-      <div className="card shadow-lg p-4" style={{ maxWidth: "450px", width: "100%" }}>
-        {/* Logo */}
-        <div className="text-center mb-3">
-          <img
-            src="/images/logo.png"
-            alt="LaundryPro PH Logo"
-            className="img-fluid"
-            style={{ maxWidth: "150px" }}
-          />
-        </div>
-
-        {/* Title */}
-        <h3 className="text-center fw-bold">Welcome to Lola Fe's Laundry PH</h3>
-        <p className="text-center text-muted mb-4">Sign in to continue</p>
-
-        {/* Google Login */}
-        <button className="btn btn-outline-secondary w-100 d-flex align-items-center justify-content-center mb-3">
-          <img
-            src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
-            alt="Google Logo"
-            style={{ width: "20px", marginRight: "10px" }}
-          />
-          Continue with Google
+    <div className="h-screen flex items-center justify-center bg-gradient-to-br from-blue-100 to-indigo-200">
+      <form
+        onSubmit={handleLogin}
+        className="bg-white p-8 rounded-2xl shadow-lg w-96"
+      >
+        <h2 className="text-2xl font-bold text-center mb-6 text-gray-800">
+          LaundryPro Login
+        </h2>
+        <input
+          type="text"
+          placeholder="Username"
+          className="w-full mb-4 p-3 border rounded-lg focus:outline-none focus:ring focus:ring-blue-300"
+        />
+        <input
+          type="password"
+          placeholder="Password"
+          className="w-full mb-6 p-3 border rounded-lg focus:outline-none focus:ring focus:ring-blue-300"
+        />
+        <button
+          type="submit"
+          className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold"
+        >
+          Login
         </button>
-
-        {/* Divider */}
-        <div className="d-flex align-items-center my-3">
-          <hr className="flex-grow-1" />
-          <span className="mx-2 text-muted">OR</span>
-          <hr className="flex-grow-1" />
-        </div>
-
-        {/* Form */}
-        <form onSubmit={handleLogin}>
-          <div className="mb-3 text-start">
-            <label htmlFor="email" className="form-label fw-semibold">Email</label>
-            <input type="email" id="email" className="form-control" placeholder="you@example.com" required />
-          </div>
-
-          <div className="mb-3 text-start">
-            <label htmlFor="password" className="form-label fw-semibold">Password</label>
-            <input type="password" id="password" className="form-control" placeholder="********" required />
-          </div>
-
-          <button type="submit" className="btn btn-primary w-100 fw-bold">
-            Sign in
-          </button>
-        </form>
-
-        {/* Footer Divider */}
-        <hr className="my-4" />
-
-        {/* Footer Links */}
-        <div className="d-flex justify-content-between">
-          <a href="#" className="text-decoration-none">Forgot password?</a>
-          <a href="#" className="text-decoration-none">Sign up</a>
-        </div>
-      </div>
+      </form>
     </div>
   );
 }
-
-export default Login;
