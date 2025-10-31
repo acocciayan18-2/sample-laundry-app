@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import "../style/orders.css";
 import { useNavigate } from "react-router-dom";
-import { Clock, Package, Check, CircleCheck, Phone, MapPin, Banknote, ArrowRight, Plus, Search, List } from "lucide-react";
+import { Clock, Package, Check, CircleCheck, Phone, MapPin, Banknote, ArrowRight, Plus, Search, List, Archive } from "lucide-react";
 
 const sampleOrders = [
   {
@@ -60,7 +60,7 @@ function Orders() {
   const navigate = useNavigate();
 
   const filters = [
-    { name: "All Orders", icon: List },
+    { name: "All Orders", icon: Archive },
     { name: "Pending", icon: Clock },
     { name: "In Progress", icon: Package },
     { name: "Ready for Pickup", icon: CircleCheck },
@@ -137,7 +137,7 @@ function Orders() {
                 onClick={() => setFilter(f.name)}
                 className={`filter-btn ${filter === f.name ? "active" : ""}`}
               >
-                <IconComponent size={16} />
+                <IconComponent size={16} className="filter-icon" />
                 <span>{f.name}</span>
               </button>
             );
