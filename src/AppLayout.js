@@ -53,32 +53,56 @@ export default function AppLayout() {
           <h6>Main Menu</h6>
           <ul>
             <li>
-              <NavLink to="/dashboard" className={({ isActive }) => (isActive ? "active" : "")}>
+              <NavLink 
+                to="/dashboard" 
+                className={({ isActive }) => (isActive ? "active" : "")}
+                onClick={() => setSidebarOpen(false)}
+              >
                 <i className="fas fa-home"></i> Dashboard
               </NavLink>
             </li>
             <li>
-              <NavLink to="/new-order" className={({ isActive }) => (isActive ? "active" : "")}>
+              <NavLink 
+                to="/new-order" 
+                className={({ isActive }) => (isActive ? "active" : "")}
+                onClick={() => setSidebarOpen(false)}
+              >
                 <i className="fas fa-plus"></i> New Order
               </NavLink>
             </li>
             <li>
-              <NavLink to="/orders" className={({ isActive }) => (isActive ? "active" : "")}>
+              <NavLink 
+                to="/orders" 
+                className={({ isActive }) => (isActive ? "active" : "")}
+                onClick={() => setSidebarOpen(false)}
+              >
                 <i className="fas fa-clipboard-list"></i> Orders
               </NavLink>
             </li>
             <li>
-              <NavLink to="/customers" className={({ isActive }) => (isActive ? "active" : "")}>
+              <NavLink 
+                to="/customers" 
+                className={({ isActive }) => (isActive ? "active" : "")}
+                onClick={() => setSidebarOpen(false)}
+              >
                 <i className="fas fa-users"></i> Customers
               </NavLink>
             </li>
             <li>
-              <NavLink to="/services" className={({ isActive }) => (isActive ? "active" : "")}>
+              <NavLink 
+                to="/services" 
+                className={({ isActive }) => (isActive ? "active" : "")}
+                onClick={() => setSidebarOpen(false)}
+              >
                 <i className="fas fa-cog"></i> Services
               </NavLink>
             </li>
             <li>
-              <NavLink to="/reports" className={({ isActive }) => (isActive ? "active" : "")}>
+              <NavLink 
+                to="/reports" 
+                className={({ isActive }) => (isActive ? "active" : "")}
+                onClick={() => setSidebarOpen(false)}
+              >
                 <i className="fas fa-chart-bar"></i> Reports
               </NavLink>
             </li>

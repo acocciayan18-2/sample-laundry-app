@@ -286,33 +286,52 @@ html, body {
 @media (max-width: 768px) {
   .sidebar {
     position: fixed;
-    left: -280px; /* hide it off screen */
+    right: -280px; /* hide it off screen to the right */
+    left: auto;
     top: 0;
     height: 100%;
     z-index: 1000;
-    transition: left 0.3s ease;
+    transition: right 0.3s ease;
   }
   .sidebar.active {
-    left: 0; /* show sidebar when toggled */
+    right: 0; /* show sidebar when toggled - slides in from right */
+    left: auto;
   }
   .main-content {
     width: 100%;
-    padding: 20px;
+    padding: 0;
+    overflow-x: hidden;
   }
 
   /* Burger button (only visible on phone) */
   .menu-toggle {
-    display: inline-block;
-    background: none;
-    border: none;
-    font-size: 26px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    font-size: 20px;
     cursor: pointer;
-    margin-bottom: 20px;
-    color: black;   /* 🔥 make burger black */
+    color: #2563eb;
     position: fixed; 
-    top: 20px;
-    left: 20px;
-    z-index: 900;   /* 🔥 behind sidebar */
+    top: 16px;
+    left: 16px;
+    right: auto;
+    z-index: 1001;
+    width: 44px;
+    height: 44px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+  }
+
+  .menu-toggle:hover {
+    background: #f9fafb;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  .menu-toggle:active {
+    transform: scale(0.95);
   }
   .main-content header {
     margin-top: 60px;
@@ -320,8 +339,10 @@ html, body {
 }
 
 /* ✅ Hide burger toggle on desktop */
-.menu-toggle {
-  display: none; /* 🔥 hidden by default */
+@media (min-width: 769px) {
+  .menu-toggle {
+    display: none !important;
+  }
 }
 
 /* ✅ Overlay for closing sidebar */
@@ -331,6 +352,17 @@ html, body {
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(0,0,0,0.4);
-  z-index: 800;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  animation: fadeIn 0.3s ease;
+  backdrop-filter: blur(2px);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
